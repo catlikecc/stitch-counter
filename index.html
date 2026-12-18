@@ -105,6 +105,45 @@ body{
 .ctx button:active{background:var(--cbg)}
 .ctx .dng{color:var(--dng)}
 .hint{font-size:11px;color:var(--tx2);text-align:center;padding:8px 20px 0;opacity:.7}
+.cat-mascot{display:block;margin:0 auto 8px;width:100px;height:auto;opacity:.85}
+.milestone-toast{position:fixed;top:22%;left:50%;transform:translateX(-50%);background:var(--card);border-radius:20px;padding:16px 28px;box-shadow:0 6px 28px rgba(0,0,0,.12);z-index:150;text-align:center;animation:tin .25s ease-out,tout .3s 1.2s ease-in forwards;pointer-events:none}
+.milestone-toast .cat-mascot{width:64px;margin-bottom:4px;opacity:1}
+.milestone-toast p{font-size:14px;color:var(--pri);font-weight:600;letter-spacing:.5px}
+@keyframes tin{from{opacity:0;transform:translateX(-50%) scale(.85)}to{opacity:1;transform:translateX(-50%) scale(1)}}
+@keyframes tout{to{opacity:0;transform:translateX(-50%) scale(.9) translateY(-8px)}}
+.calc-cat{text-align:center;padding:16px 0 0;opacity:.4}
+.calc-cat .cat-mascot{width:72px;opacity:1}
+.pat-toolbar{display:flex;align-items:center;gap:6px;padding:8px 4px 12px;flex-wrap:wrap}
+.pat-btn{padding:5px 12px;border-radius:8px;border:1.5px solid var(--bd);background:var(--cbg);color:var(--tx);font-size:14px;cursor:pointer;touch-action:manipulation;font-family:inherit;min-width:32px;text-align:center}
+.pat-btn:active{background:var(--bd)}
+.pat-btn-rm{margin-left:auto;color:var(--dng);border-color:var(--dng);font-size:12px}
+.pat-zoom-label,.pat-page{font-size:12px;color:var(--tx2);min-width:36px;text-align:center}
+.pat-wrap{position:relative;overflow:auto;-webkit-overflow-scrolling:touch;border-radius:12px;background:var(--cbg);max-height:calc(100dvh - 320px);min-height:200px;text-align:center}
+.pat-content{position:relative;display:inline-block;text-align:left}
+.pat-content img,.pat-content canvas{display:block}
+.pat-loading{padding:40px;text-align:center;color:var(--tx2);font-size:13px}
+.pat-shade{position:absolute;left:0;right:0;top:0;background:rgba(143,168,154,.13);pointer-events:none;z-index:5}
+.pat-hl{position:absolute;left:0;right:0;height:3px;background:var(--pri);z-index:10;cursor:ns-resize;touch-action:none;border-radius:2px;box-shadow:0 1px 8px rgba(143,168,154,.25)}
+.pat-hl::before{content:'';position:absolute;left:0;right:0;top:-14px;bottom:-14px}
+.pat-hl-knob{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:18px;height:18px;border-radius:50%;background:var(--pri);border:2.5px solid var(--card);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.pat-hint{font-size:11px;color:var(--tx2);margin-top:6px;opacity:.7}
+.pat-import-btn{display:inline-flex;align-items:center;gap:6px;padding:12px 24px;background:var(--pri);color:#fff;border:none;border-radius:14px;font-size:14px;cursor:pointer;touch-action:manipulation;font-family:inherit}
+.compact-wrap{margin-bottom:4px}
+.compact-counters{display:flex;gap:8px;padding:6px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.compact-counters::-webkit-scrollbar{display:none}
+.cc{display:flex;align-items:center;gap:5px;background:var(--card);border-radius:14px;padding:6px 6px 6px 12px;box-shadow:0 1px 3px var(--sh);flex-shrink:0;border:1.5px solid var(--bd)}
+.cc-nm{font-size:11px;color:var(--tx2);max-width:52px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cc-ctrl{display:flex;align-items:center;gap:2px}
+.cc-btn{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--bd);background:var(--cbg);font-size:14px;cursor:pointer;touch-action:manipulation;display:flex;align-items:center;justify-content:center;color:var(--tx);font-family:inherit;padding:0}
+.cc-btn:active{background:var(--bd)}
+.cc-plus{background:var(--pri);color:#fff;border-color:var(--pri)}
+.cc-plus:active{background:var(--pri-h)}
+.cc-val{font-size:17px;font-weight:700;min-width:20px;text-align:center;font-variant-numeric:tabular-nums}
+.cc-menu{background:none;border:none;color:var(--tx2);font-size:12px;cursor:pointer;padding:2px 4px;touch-action:manipulation}
+.cc-add{width:34px;height:34px;border-radius:50%;border:1.5px dashed var(--bd);background:transparent;color:var(--tx2);font-size:16px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;touch-action:manipulation;align-self:center}
+.cc-add:active{background:var(--cbg)}
+.import-sec{background:transparent;border:1.5px dashed var(--bd);color:var(--tx2);font-size:13px;margin-top:6px;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:12px;border-radius:16px;cursor:pointer;touch-action:manipulation;font-family:inherit}
+.import-sec:active{opacity:.8}
 </style>
 
 <div id="app"></div>
@@ -118,6 +157,111 @@ const hm = c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '
 const esc = s => String(s).replace(/[&<>"']/g, hm);
 const vib = () => { try { navigator.vibrate?.(8); } catch {} };
 const $ = s => document.querySelector(s);
+
+const CAT = {
+  meow: `<svg viewBox="0 0 100 100" class="cat-mascot" aria-hidden="true">
+<ellipse cx="50" cy="70" rx="25" ry="22" fill="#e8ddd0"/>
+<path d="M75,72 Q88,60 85,45" fill="none" stroke="#e8ddd0" stroke-width="5" stroke-linecap="round"/>
+<circle cx="50" cy="42" r="18" fill="#e8ddd0"/>
+<path d="M36,30 L30,10 L46,26Z" fill="#e8ddd0"/><path d="M38,28 L33,14 L45,26Z" fill="#d4a89a" opacity=".35"/>
+<path d="M64,30 L70,10 L54,26Z" fill="#e8ddd0"/><path d="M62,28 L67,14 L55,26Z" fill="#d4a89a" opacity=".35"/>
+<circle cx="44" cy="40" r="2" fill="#6a5f55"/><circle cx="56" cy="40" r="2" fill="#6a5f55"/>
+<ellipse cx="50" cy="45" rx="1.5" ry="1" fill="#d4a89a"/>
+<path d="M47,47 Q50,51 53,47" fill="none" stroke="#6a5f55" stroke-width=".8"/>
+<line x1="30" y1="43" x2="40" y2="44" stroke="#c4b8ab" stroke-width=".7"/><line x1="30" y1="47" x2="40" y2="46" stroke="#c4b8ab" stroke-width=".7"/>
+<line x1="60" y1="44" x2="70" y2="43" stroke="#c4b8ab" stroke-width=".7"/><line x1="60" y1="46" x2="70" y2="47" stroke="#c4b8ab" stroke-width=".7"/>
+<circle cx="38" cy="47" r="3" fill="#d4a89a" opacity=".2"/><circle cx="62" cy="47" r="3" fill="#d4a89a" opacity=".2"/>
+<ellipse cx="80" cy="42" rx="5" ry="4" fill="#e8ddd0" transform="rotate(-15 80 42)"/>
+</svg>`,
+  knit: `<svg viewBox="0 0 100 100" class="cat-mascot" aria-hidden="true">
+<ellipse cx="50" cy="70" rx="25" ry="22" fill="#e8ddd0"/>
+<path d="M75,72 Q88,62 82,48" fill="none" stroke="#e8ddd0" stroke-width="5" stroke-linecap="round"/>
+<circle cx="50" cy="42" r="18" fill="#e8ddd0"/>
+<path d="M36,30 L30,10 L46,26Z" fill="#e8ddd0"/><path d="M38,28 L33,14 L45,26Z" fill="#d4a89a" opacity=".35"/>
+<path d="M64,30 L70,10 L54,26Z" fill="#e8ddd0"/><path d="M62,28 L67,14 L55,26Z" fill="#d4a89a" opacity=".35"/>
+<circle cx="44" cy="39" r="2" fill="#6a5f55"/><circle cx="56" cy="39" r="2" fill="#6a5f55"/>
+<ellipse cx="50" cy="44" rx="1.5" ry="1" fill="#d4a89a"/>
+<path d="M47,46 Q50,48 53,46" fill="none" stroke="#6a5f55" stroke-width=".8"/>
+<line x1="30" y1="42" x2="40" y2="43" stroke="#c4b8ab" stroke-width=".7"/><line x1="30" y1="46" x2="40" y2="45" stroke="#c4b8ab" stroke-width=".7"/>
+<line x1="60" y1="43" x2="70" y2="42" stroke="#c4b8ab" stroke-width=".7"/><line x1="60" y1="45" x2="70" y2="46" stroke="#c4b8ab" stroke-width=".7"/>
+<line x1="38" y1="58" x2="52" y2="82" stroke="#8fa89a" stroke-width="2" stroke-linecap="round"/>
+<line x1="62" y1="58" x2="48" y2="82" stroke="#8fa89a" stroke-width="2" stroke-linecap="round"/>
+<circle cx="38" cy="58" r="2" fill="#8fa89a"/><circle cx="62" cy="58" r="2" fill="#8fa89a"/>
+<circle cx="80" cy="82" r="8" fill="#8fa89a" opacity=".8"/>
+<path d="M74,78 Q80,74 86,78" fill="none" stroke="#7d9889" stroke-width=".8"/>
+<path d="M74,82 Q80,78 86,82" fill="none" stroke="#7d9889" stroke-width=".8"/>
+<path d="M72,82 Q66,68 58,60" fill="none" stroke="#8fa89a" stroke-width="1.2" opacity=".5"/>
+</svg>`,
+  nice: `<svg viewBox="0 0 100 100" class="cat-mascot" aria-hidden="true">
+<ellipse cx="50" cy="72" rx="25" ry="22" fill="#e8ddd0"/>
+<path d="M75,74 Q88,64 84,50" fill="none" stroke="#e8ddd0" stroke-width="5" stroke-linecap="round"/>
+<circle cx="50" cy="44" r="18" fill="#e8ddd0"/>
+<path d="M36,32 L30,12 L46,28Z" fill="#e8ddd0"/><path d="M38,30 L33,16 L45,28Z" fill="#d4a89a" opacity=".35"/>
+<path d="M64,32 L70,12 L54,28Z" fill="#e8ddd0"/><path d="M62,30 L67,16 L55,28Z" fill="#d4a89a" opacity=".35"/>
+<path d="M42,41 Q44,38 46,41" fill="none" stroke="#6a5f55" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M54,41 Q56,38 58,41" fill="none" stroke="#6a5f55" stroke-width="1.5" stroke-linecap="round"/>
+<ellipse cx="50" cy="46" rx="1.5" ry="1" fill="#d4a89a"/>
+<path d="M47,48 Q50,51 53,48" fill="none" stroke="#6a5f55" stroke-width=".8"/>
+<circle cx="38" cy="48" r="3.5" fill="#d4a89a" opacity=".25"/><circle cx="62" cy="48" r="3.5" fill="#d4a89a" opacity=".25"/>
+<ellipse cx="30" cy="50" rx="5" ry="4" fill="#e8ddd0" transform="rotate(20 30 50)"/>
+<ellipse cx="70" cy="50" rx="5" ry="4" fill="#e8ddd0" transform="rotate(-20 70 50)"/>
+<g fill="#8fa89a" opacity=".6"><path d="M18,22 l2,-4 2,4 -2,4z"/><path d="M78,20 l2,-4 2,4 -2,4z"/><path d="M50,10 l1.5,-3 1.5,3 -1.5,3z"/><circle cx="24" cy="30" r="1.5"/><circle cx="76" cy="28" r="1"/></g>
+</svg>`,
+  zzz: `<svg viewBox="0 0 100 80" class="cat-mascot" aria-hidden="true">
+<ellipse cx="50" cy="50" rx="30" ry="20" fill="#e8ddd0"/>
+<path d="M78,42 Q90,35 85,25" fill="none" stroke="#e8ddd0" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="35" cy="42" rx="12" ry="10" fill="#e8ddd0"/>
+<path d="M25,36 L22,24 L33,34Z" fill="#e8ddd0"/><path d="M27,35 L25,27 L33,34Z" fill="#d4a89a" opacity=".35"/>
+<path d="M42,36 L45,24 L37,34Z" fill="#e8ddd0"/><path d="M41,35 L43,27 L37,34Z" fill="#d4a89a" opacity=".35"/>
+<path d="M29,41 Q31,39 33,41" fill="none" stroke="#6a5f55" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M37,41 Q39,39 41,41" fill="none" stroke="#6a5f55" stroke-width="1.2" stroke-linecap="round"/>
+<ellipse cx="35" cy="45" rx="1.2" ry=".8" fill="#d4a89a"/>
+<circle cx="27" cy="44" r="2.5" fill="#d4a89a" opacity=".2"/><circle cx="43" cy="44" r="2.5" fill="#d4a89a" opacity=".2"/>
+<g fill="#8fa89a" opacity=".45" font-size="11" font-weight="bold"><text x="55" y="26">z</text><text x="62" y="20">z</text><text x="68" y="15">z</text></g>
+</svg>`
+};
+
+/* ── IndexedDB (pattern storage) ── */
+const DB_NAME = 'stitch-patterns', DB_VER = 1, STORE = 'patterns';
+function openDB() {
+  return new Promise((ok, no) => {
+    const r = indexedDB.open(DB_NAME, DB_VER);
+    r.onupgradeneeded = () => r.result.createObjectStore(STORE);
+    r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error);
+  });
+}
+async function savePatternDB(id, data) {
+  const db = await openDB();
+  return new Promise((ok, no) => {
+    const tx = db.transaction(STORE, 'readwrite');
+    tx.objectStore(STORE).put(data, id);
+    tx.oncomplete = ok; tx.onerror = () => no(tx.error);
+  });
+}
+async function getPatternDB(id) {
+  const db = await openDB();
+  return new Promise(ok => {
+    const tx = db.transaction(STORE, 'readonly');
+    const r = tx.objectStore(STORE).get(id);
+    r.onsuccess = () => ok(r.result || null); r.onerror = () => ok(null);
+  });
+}
+async function deletePatternDB(id) {
+  try { const db = await openDB(); db.transaction(STORE, 'readwrite').objectStore(STORE).delete(id); } catch {}
+}
+
+/* ── PDF.js lazy loader ── */
+let pdfDoc = null, patGen = 0;
+async function loadPdfJs() {
+  if (window.pdfjsLib) return window.pdfjsLib;
+  return new Promise((ok, no) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js';
+    s.onload = () => { const L = window.pdfjsLib; L.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js'; ok(L); };
+    s.onerror = () => no(new Error('PDF.js 載入失敗'));
+    document.head.appendChild(s);
+  });
+}
 
 const app = $('#app');
 let state;
@@ -133,11 +277,14 @@ function cur() { return state.projects.find(p => p.id === state.activeId) || nul
 
 /* ── Render ── */
 function render() {
+  if (state.tab === 'pattern') state.tab = 'counter';
   app.innerHTML =
     renderHead() +
     renderTabs() +
     '<div class="main">' + (state.tab === 'counter' ? renderCounters() : renderCalc()) + '</div>' +
     renderNav();
+
+  if (state.tab === 'counter' && cur()?.patternType) loadAndShowPattern();
 
   if (state.tab === 'calculator') {
     for (const k of ['sg', 'sw', 'rg', 'rl']) {
@@ -153,7 +300,7 @@ function renderHead() {
 }
 
 function renderTabs() {
-  if (!state.projects.length && state.tab === 'counter') return '';
+  if (!state.projects.length && state.tab !== 'calculator') return '';
   const ts = state.projects.map(p =>
     `<button class="tab${p.id === state.activeId ? ' on' : ''}" data-a="sel" data-id="${p.id}">${esc(p.name)}</button>`
   ).join('');
@@ -164,11 +311,47 @@ function renderTabs() {
 function renderCounters() {
   const p = cur();
   if (!state.projects.length) {
-    return `<div class="empty"><div class="empty-i">\u{1F9F6}</div><p>\u9084\u6C92\u6709\u4EFB\u4F55\u5C08\u6848<br>\u5EFA\u7ACB\u4E00\u500B\u958B\u59CB\u8A08\u6578\u5427</p><button data-a="add-p">\u5EFA\u7ACB\u5C08\u6848</button></div>`;
+    return `<div class="empty">${CAT.meow}<p>\u9084\u6C92\u6709\u4EFB\u4F55\u5C08\u6848<br>\u5EFA\u7ACB\u4E00\u500B\u958B\u59CB\u8A08\u6578\u5427</p><button data-a="add-p">\u5EFA\u7ACB\u5C08\u6848</button></div>`;
   }
   if (!p) return '';
+  /* compact mode: counters banner + pattern below */
+  if (p.patternType) {
+    const pills = p.counters.map(c => `<div class="cc" data-cid="${c.id}">
+      <span class="cc-nm">${esc(c.name)}</span>
+      <div class="cc-ctrl">
+        <button class="cc-btn" data-a="dec" data-id="${c.id}">\u2212</button>
+        <span class="cc-val">${c.value}</span>
+        <button class="cc-btn cc-plus" data-a="inc" data-id="${c.id}">\uFF0B</button>
+      </div>
+      <button class="cc-menu" data-a="c-menu" data-id="${c.id}">\u22EF</button>
+    </div>`).join('');
+    const z = Math.round((p.patternZoom || 1) * 100);
+    const pdfNav = p.patternType === 'pdf' ? `
+      <button data-a="pat-prev" class="pat-btn">\u25C0</button>
+      <span class="pat-page" id="pat-page">${p.patternPage || 1}\uFF0F${p.patternPages || 1}</span>
+      <button data-a="pat-next" class="pat-btn">\u25B6</button>` : '';
+    return `<div class="compact-wrap">
+      <div class="compact-counters">${pills}
+        <button class="cc-add" data-a="add-c">\uFF0B</button>
+      </div>
+    </div>
+    <div class="pat-toolbar">
+      <button data-a="pat-zout" class="pat-btn">\uFF0D</button>
+      <span class="pat-zoom-label" id="pat-zoom">${z}%</span>
+      <button data-a="pat-zin" class="pat-btn">\uFF0B</button>${pdfNav}
+      <button data-a="import-pat" class="pat-btn">\u66F4\u63DB</button>
+      <button data-a="pat-remove" class="pat-btn pat-btn-rm">\u79FB\u9664</button>
+    </div>
+    <div class="pat-wrap" id="pat-wrap">
+      <div class="pat-content" id="pat-content">
+        <div class="pat-loading">\u8F09\u5165\u4E2D\u22EF</div>
+      </div>
+    </div>`;
+  }
+  /* regular mode */
   if (!p.counters.length) {
-    return `<div class="empty"><div class="empty-i">\u{1F522}</div><p>\u9019\u500B\u5C08\u6848\u9084\u6C92\u6709\u8A08\u6578\u5668</p><button data-a="add-c">\u65B0\u589E\u8A08\u6578\u5668</button></div>`;
+    return `<div class="empty">${CAT.knit}<p>\u9019\u500B\u5C08\u6848\u9084\u6C92\u6709\u8A08\u6578\u5668</p><button data-a="add-c">\u65B0\u589E\u8A08\u6578\u5668</button></div>
+      <button class="import-sec" data-a="import-pat">\uD83D\uDCC4 \u532F\u5165\u7E54\u5716</button>`;
   }
   const cards = p.counters.map(c => `<div class="card" data-cid="${c.id}">
     <div class="c-top"><span class="c-nm">${esc(c.name)}</span><button class="c-menu" data-a="c-menu" data-id="${c.id}">\u22EF</button></div>
@@ -179,7 +362,8 @@ function renderCounters() {
     </div>
     <div class="c-rst"><button data-a="rst" data-id="${c.id}">\u6B78\u96F6</button></div>
   </div>`).join('');
-  return cards + `<button class="add-btn" data-a="add-c">\uFF0B \u65B0\u589E\u8A08\u6578\u5668</button>`;
+  return cards + `<button class="add-btn" data-a="add-c">\uFF0B \u65B0\u589E\u8A08\u6578\u5668</button>
+    <button class="import-sec" data-a="import-pat">\uD83D\uDCC4 \u532F\u5165\u7E54\u5716</button>`;
 }
 
 function renderCalc() {
@@ -193,7 +377,8 @@ function renderCalc() {
     <div class="gr"><span class="gl">\u5BC6\u5EA6</span><input class="gi" id="g-rg" type="number" inputmode="decimal" step="any" placeholder="0" data-k="rg"><span class="gu">\u6BB5\uFF0F10cm</span></div>
     <div class="gr"><span class="gl">\u76EE\u6A19\u9577\u5EA6</span><input class="gi" id="g-rl" type="number" inputmode="decimal" step="any" placeholder="0" data-k="rl"><span class="gu">cm</span></div>
     <div class="gres" id="res-r"><div class="gres-empty">\u8F38\u5165\u5BC6\u5EA6\u548C\u9577\u5EA6</div></div>
-  </div>`;
+  </div>
+  <div class="calc-cat">${CAT.zzz}</div>`;
 }
 
 function updateCalc() {
@@ -298,6 +483,7 @@ function addProject() {
 
 function selectProject(id) {
   if (state.activeId === id) return;
+  pdfDoc = null;
   state.activeId = id; state.tab = 'counter'; save(); render();
 }
 
@@ -316,6 +502,7 @@ function deleteProject(id) {
     msg: `\u78BA\u5B9A\u8981\u522A\u9664\u300C${esc(p.name)}\u300D\u55CE\uFF1F\u6240\u6709\u8A08\u6578\u5668\u90FD\u6703\u4E00\u8D77\u522A\u9664\u3002`,
     ok: '\u522A\u9664',
     onOk() {
+      deletePatternDB(id);
       state.projects = state.projects.filter(x => x.id !== id);
       if (state.activeId === id) state.activeId = state.projects[0]?.id || null;
       save(); render();
@@ -362,15 +549,16 @@ function inc(id) {
   const p = cur(); if (!p) return;
   const c = p.counters.find(x => x.id === id); if (!c) return;
   c.value++; vib(); save();
-  const el = document.querySelector(`[data-cid="${id}"] .c-val`);
+  const el = document.querySelector(`[data-cid="${id}"] .c-val`) || document.querySelector(`[data-cid="${id}"] .cc-val`);
   if (el) el.textContent = c.value;
+  if (c.value > 0 && c.value % 10 === 0) showMilestone();
 }
 
 function dec(id) {
   const p = cur(); if (!p) return;
   const c = p.counters.find(x => x.id === id); if (!c || c.value <= 0) return;
   c.value--; vib(); save();
-  const el = document.querySelector(`[data-cid="${id}"] .c-val`);
+  const el = document.querySelector(`[data-cid="${id}"] .c-val`) || document.querySelector(`[data-cid="${id}"] .cc-val`);
   if (el) el.textContent = c.value;
 }
 
@@ -382,6 +570,170 @@ function resetCounter(id) {
     msg: `\u5C07\u300C${esc(c.name)}\u300D\u6B78\u96F6\uFF1F`,
     ok: '\u6B78\u96F6',
     onOk() { c.value = 0; save(); render(); }
+  });
+}
+
+/* ── Milestone ── */
+function showMilestone() {
+  document.querySelectorAll('.milestone-toast').forEach(e => e.remove());
+  const el = document.createElement('div');
+  el.className = 'milestone-toast';
+  el.innerHTML = CAT.nice + '<p>nice!</p>';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 1600);
+}
+
+/* ── Pattern ── */
+function importPattern() {
+  const p = cur(); if (!p) return;
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = 'image/*,.pdf,application/pdf';
+  input.onchange = async () => {
+    const file = input.files?.[0]; if (!file) return;
+    if (file.size > 25 * 1024 * 1024) {
+      showModal('\u6A94\u6848\u592A\u5927', { input: false, msg: '\u6A94\u6848\u8D85\u904E 25 MB\uFF0C\u5EFA\u8B70\u5148\u58D3\u7E2E\u518D\u532F\u5165\u3002' });
+      return;
+    }
+    try {
+      const buffer = await file.arrayBuffer();
+      const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+      await savePatternDB(p.id, { type: isPdf ? 'pdf' : 'image', mime: file.type || (isPdf ? 'application/pdf' : 'image/png'), buffer });
+      p.patternType = isPdf ? 'pdf' : 'image';
+      p.patternPage = 1; p.patternPages = 1; p.patternZoom = 1; p.hlY = 0.3;
+      pdfDoc = null; save(); render();
+    } catch (err) {
+      showModal('\u532F\u5165\u5931\u6557', { input: false, msg: err.message || '\u7121\u6CD5\u8B80\u53D6\u6A94\u6848' });
+    }
+  };
+  input.click();
+}
+
+async function loadAndShowPattern() {
+  const gen = ++patGen;
+  const p = cur();
+  if (!p?.patternType) return;
+  const content = $('#pat-content'); if (!content) return;
+  try {
+    const data = await getPatternDB(p.id);
+    if (gen !== patGen || !data) { if (!data && gen === patGen) content.innerHTML = '<div class="pat-loading">\u627E\u4E0D\u5230\u7E54\u5716\u8CC7\u6599</div>'; return; }
+    if (data.type === 'image') {
+      const blob = new Blob([data.buffer], { type: data.mime });
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = () => {
+        if (gen !== patGen) { URL.revokeObjectURL(url); return; }
+        content.innerHTML = '';
+        img.style.width = (img.naturalWidth * (p.patternZoom || 1)) + 'px';
+        content.appendChild(img);
+        addHighlighter(content, p);
+      };
+      img.onerror = () => { if (gen === patGen) content.innerHTML = '<div class="pat-loading">\u5716\u7247\u8F09\u5165\u5931\u6557</div>'; URL.revokeObjectURL(url); };
+      img.src = url;
+    } else {
+      const lib = await loadPdfJs();
+      if (gen !== patGen) return;
+      pdfDoc = await lib.getDocument({ data: data.buffer.slice(0) }).promise;
+      if (gen !== patGen) return;
+      p.patternPages = pdfDoc.numPages;
+      if ((p.patternPage || 1) > pdfDoc.numPages) p.patternPage = 1;
+      save();
+      const pgEl = $('#pat-page'); if (pgEl) pgEl.textContent = `${p.patternPage || 1}\uFF0F${p.patternPages}`;
+      await renderPdfPage(gen);
+    }
+  } catch (err) {
+    if (gen === patGen) content.innerHTML = `<div class="pat-loading">\u8F09\u5165\u5931\u6557\uFF1A${esc(err.message)}</div>`;
+  }
+}
+
+async function renderPdfPage(gen) {
+  const p = cur(); if (!p || !pdfDoc) return;
+  const content = $('#pat-content'); if (!content) return;
+  const page = await pdfDoc.getPage(p.patternPage || 1);
+  if (gen !== patGen) return;
+  const dpr = window.devicePixelRatio || 1;
+  const zoom = p.patternZoom || 1;
+  const vp = page.getViewport({ scale: zoom * dpr });
+  content.innerHTML = '';
+  const cvs = document.createElement('canvas');
+  cvs.width = vp.width; cvs.height = vp.height;
+  cvs.style.width = (vp.width / dpr) + 'px';
+  cvs.style.height = (vp.height / dpr) + 'px';
+  content.appendChild(cvs);
+  await page.render({ canvasContext: cvs.getContext('2d'), viewport: vp }).promise;
+  if (gen !== patGen) return;
+  addHighlighter(content, p);
+}
+
+function addHighlighter(container, p) {
+  const shade = document.createElement('div');
+  shade.className = 'pat-shade'; shade.id = 'pat-shade';
+  container.appendChild(shade);
+  const hl = document.createElement('div');
+  hl.className = 'pat-hl'; hl.id = 'pat-hl';
+  hl.innerHTML = '<div class="pat-hl-knob"></div>';
+  container.appendChild(hl);
+  const h = container.scrollHeight;
+  const y = (p.hlY ?? 0.3) * h;
+  hl.style.top = y + 'px'; shade.style.height = y + 'px';
+  hl.onpointerdown = e => {
+    e.preventDefault(); hl.setPointerCapture(e.pointerId);
+    const move = e2 => {
+      const rect = container.getBoundingClientRect();
+      const ny = Math.max(0, Math.min(e2.clientY - rect.top, container.scrollHeight));
+      hl.style.top = ny + 'px'; shade.style.height = ny + 'px';
+      p.hlY = container.scrollHeight > 0 ? ny / container.scrollHeight : 0;
+    };
+    const up = () => { hl.removeEventListener('pointermove', move); hl.removeEventListener('pointerup', up); hl.removeEventListener('pointercancel', up); save(); };
+    hl.addEventListener('pointermove', move);
+    hl.addEventListener('pointerup', up);
+    hl.addEventListener('pointercancel', up);
+  };
+}
+
+function patZoom(dir) {
+  const p = cur(); if (!p?.patternType) return;
+  const steps = [0.5, 0.75, 1, 1.25, 1.5, 2, 3];
+  let z = p.patternZoom || 1;
+  let idx = steps.findIndex(s => s >= z - 0.01);
+  if (idx < 0) idx = 2;
+  idx = dir > 0 ? Math.min(idx + 1, steps.length - 1) : Math.max(idx - 1, 0);
+  p.patternZoom = steps[idx]; save();
+  const zEl = $('#pat-zoom'); if (zEl) zEl.textContent = Math.round(p.patternZoom * 100) + '%';
+  if (p.patternType === 'image') {
+    const img = document.querySelector('#pat-content img');
+    if (img) { img.style.width = (img.naturalWidth * p.patternZoom) + 'px'; repositionHl(p); }
+  } else if (p.patternType === 'pdf' && pdfDoc) {
+    renderPdfPage(patGen);
+  }
+}
+
+function repositionHl(p) {
+  const content = $('#pat-content'); if (!content) return;
+  const hl = $('#pat-hl'), shade = $('#pat-shade'); if (!hl || !shade) return;
+  const h = content.scrollHeight;
+  const y = (p.hlY ?? 0.3) * h;
+  hl.style.top = y + 'px'; shade.style.height = y + 'px';
+}
+
+function patPage(dir) {
+  const p = cur(); if (!p || p.patternType !== 'pdf' || !pdfDoc) return;
+  const np = (p.patternPage || 1) + dir;
+  if (np < 1 || np > p.patternPages) return;
+  p.patternPage = np; save();
+  const pgEl = $('#pat-page'); if (pgEl) pgEl.textContent = `${np}\uFF0F${p.patternPages}`;
+  renderPdfPage(patGen);
+}
+
+function removePattern() {
+  const p = cur(); if (!p) return;
+  showModal('\u79FB\u9664\u7E54\u5716', {
+    input: false, danger: true, msg: '\u78BA\u5B9A\u8981\u79FB\u9664\u9019\u500B\u7E54\u5716\u55CE\uFF1F', ok: '\u79FB\u9664',
+    onOk() {
+      deletePatternDB(p.id);
+      delete p.patternType; delete p.patternPage; delete p.patternPages;
+      delete p.patternZoom; delete p.hlY; pdfDoc = null; save(); render();
+    }
   });
 }
 
@@ -399,9 +751,16 @@ app.addEventListener('click', e => {
     case 'dec': dec(id); break;
     case 'rst': resetCounter(id); break;
     case 'add-c': addCounter(); break;
+    case 'import-pat': importPattern(); break;
+    case 'pat-zin': patZoom(1); break;
+    case 'pat-zout': patZoom(-1); break;
+    case 'pat-prev': patPage(-1); break;
+    case 'pat-next': patPage(1); break;
+    case 'pat-remove': removePattern(); break;
     case 'c-menu': {
       const r = btn.getBoundingClientRect();
       showCtx(r.right - 140, r.bottom + 4, [
+        { key: 'rst', label: '\u6B78\u96F6', fn: () => resetCounter(id) },
         { key: 'ren', label: '\u91CD\u65B0\u547D\u540D', fn: () => renameCounter(id) },
         { key: 'del', label: '\u522A\u9664', danger: true, fn: () => deleteCounter(id) }
       ]); break;
